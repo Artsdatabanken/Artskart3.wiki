@@ -21,6 +21,8 @@ DarwinCore har svært sjelden hatt komplett vokobular for de forskjellige parame
 
 Et annet eksempel er "Basis of Record" som har blitt strammet inn, men som historisk har hatt mye rart. Legge inn eksempel på hvilke verdier Artskart sammenstiller. Basis of record er en parameter som er naturlig er i kontinuerlig utvikling og maskinlesing og eDNA er nye metoder som bør kunne defineres.
 
+![Her er et eksmepel på hvilke verdier Artskart tolker som observasjon ut fra datasettene vi høster.2](image.png)
+
 <img width="546" height="553" alt="image-1" src="https://github.com/user-attachments/assets/f06bda95-7c0f-42e3-bd25-5206d60680e1" />
 ![Her er et eksempel på hvilke verdier Artskart tolker som en obsevasjon ut fra de datasettene vi høster.](image-1.png)
 
