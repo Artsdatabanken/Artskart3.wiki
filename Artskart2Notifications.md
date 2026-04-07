@@ -1,4 +1,7 @@
 ## Tidlig varsling
+
+**Tidlig varsling er starten på innloggingstjenesten til gamle Artskart2. I Artskart3 må vi tenke helt nytt rundt brukerns mulighet til å registerer seg og lagre sine varsel, søk, eksporter osv. Nedenfor er dokmentasjon på den gamle løsningen.**
+
 Tidlig varsling består av to deler, en del som søker etter nye importerte observasjoner basert på spesifikke filtre satt opp av brukere som ønsker varsling og administrerer utsendelse av varsel pr. epost til disse, og en del som eksponerer et API mot varslingsdatabasen slik at webapplikasjonen kan administrere brukere og utsendingsfilter.
 
 ### Artskart.Notification
