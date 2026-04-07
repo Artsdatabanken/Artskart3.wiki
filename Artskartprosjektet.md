@@ -1,5 +1,3 @@
-# test_artskart
-
 ![Artsdatabanken_logo](https://design.artsdatabanken.no/icons/adb-logo/Artsdatabanken_Logo-CMYK-H-Colour@2x.png)
 
 Artskart 3.0 - HVOR/NÅR/HVA
