@@ -10,6 +10,8 @@ Forord
 
 Artskart så dagens lys allerede i 2005 og har siden den gang blitt oppdatert flere ganger. Nå er vi i gang med oppdatering nummer 3. Altså Artskart3. Det er ingen revolusjerende endringer i den første versjonen av Artskart3. Målet er å få stengt ned Artskart2 fordi den er så teknisk gammel at den har problemer med funksjonalitet og hastighet. Så målet er å få fjernet teknisk gjeld, samtidig som vi bereder grunnen for en framtidig løsning med flere funksjonaliteter. Portalen er bare en del av Artskart vi ser også på baksiden av det som foregår og frisker opp både struktur og tilleggstjesntene som API. Artskart er navet i artsdata i Norge og viktig levenrandør av data til GeoNorge og Arter av forvaltningsinteresse.
 
+Mye av WIKI tar utgangspunkt i Artkart2, men vil bli oppdatert til Artkart3 etter hvert som prosessen går fremover.
+
 
 Bakgrunn
 --------
@@ -86,32 +88,33 @@ Annoteringsapi - Egen database, eget API. Behovet for å kunne blokkere støy, k
 
 DOI - er ikke helt lansert, men en permanent ID for nedlastinger. DOI.org resolvertjenteste. Metadata i selve DOIen, må vi API for å se metadata.
 
-**Hovedscriptene i løsningen**
+Hovedscriptene i løsningen
+--------------------------
 
-ArtskartCore - Databasen. SQL-database. Starte som open Source, ble betalinsløning RavenDB men er det lurt å følge denne videre. Gateway er i skyen og det er etablert en Proxy for å få kontakt.
+ArtskartCore - Databasen. SQL-database. Starte som open Source, ble betalinsløning RavenDB, så denne har vi som mål å bytte ut. Gateway er i skyen og det er etablert en Proxy for å få kontakt.
 
 *   Lagres i JSON
 *   Nodeinfo M Håndtere Noder, en JSON for hver node med info
 *   Taxoninfo A - Taxonkonseptet med all informasjon. Kjører hver natt med god loggfunskjon. Hånterer synonomer, rødlistevedier og hieraki, norsknavn, endringslogg, rett skrevemåte inkludert italic
-*   GBIF dataset infos A / M (Spør etter datasett som publisert av norsk institusjon, hvis ikke fra før, ta inn.
+*   GBIF dataset infos A / M (Spør etter datasett som publisert av norsk institusjon, hvis ikke fra før, ta inn.)
 *   Areas Håndterer alt av fylker og kommuner og er der Artobshenter samme geometri. Derfor dobling på GoogleMercator.
 *   60 Institutions M Må ligge inn for å akseptere.
 *   200 Collections A Collections kommer automatisk
 *   4700 Dataset A Under Collections kommer datasett for eksempel fugler, planter osv. fra Artsobservasjoner. Private prosjekt. Navneforvikling med GBID datasett.
 *   BasisOfRecord M /A - Oppslagstabeller. Logging av rare ting som dukker opp. Kan for eksempel .legge til flere verdier som skal tolkes stasjonær eller næringssøkende.
 
-**Database**
+## Database
 
 *   Initialicie -førstegang lager tomme tabeller i Cache og Index
 *   Migrate - ved databaseendringer
 *   Updata - nattlig vedlikehold. Areas, Taxons osv.
 
-**Harvest**
+## Harvest
 
 *   Normal INCREMENTIELL. kjører kun på endringer
 *   Reproscess FULL
 
-**Import**
+## Import
 
 *   Normal INCR
 *   reprocess Ser på alle poster, men er optimalisert
@@ -150,7 +153,9 @@ sequenceDiagram
 ```
 
 
-## Deployment - Azure DevOps
+### Deployment - Azure DevOps
+
+Mer tekst
 
 
 ### Taksonomivedlikehold
@@ -166,7 +171,7 @@ Denne bygges, og konfigureres og deployes inn i en drop-katalog på Azure VM. De
 
 http://artskart.artsdatabanken.no - Automatisk videresende til app/eventuelt overordnet info side, litt for å unngå arv av config til underliggende applikasjoner
 
-## Kjøre solution lokalt
+#### Kjøre solution lokalt
 
 Trenger sql server, og ravendb 3.5 lokalt som basis.
 
@@ -277,7 +282,8 @@ Underliggende applikasjoner
 
 
 
-**Annen dokumentasjon**
+Annen dokumentasjon
+-------------------
 
 [Konfigurering](CONFIGURATION)
 
