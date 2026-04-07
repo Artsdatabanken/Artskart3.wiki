@@ -8,8 +8,8 @@ Artskart 3.0 - HVOR/NÅR/HVA
 Forord
 ------
 
-Innholdsfortegnelse
--------------------
+Artskart startet som en portal allerede i 2005 og har siden den gang blitt oppdatert flere ganger. Nå er vi i gang med oppdatering nummer 3. Altså Artskart3. Det er ingen revolusjerende endringer i den første versjonen av Artskart3. Målet er å få stengt ned Artskart2 fordi den er så teknisk gammel at den har problemer med funksjonalitet og hastighet. Så målet er å få fjernet teknisk gjeld, samtidig som vi bereder grunnen for en framtidig løsning med flere funksjonaliteter. Portalen er bare en del av Artskart vi ser også på baksiden av det som foregår og frisker opp både struktur og tilleggstjesntene som API. Artskart er navet i artsdata i Norge og viktig levenrandør av data til GeoNorge og Arter av forvaltningsinteresse.
+
 
 Bakgrunn
 --------
