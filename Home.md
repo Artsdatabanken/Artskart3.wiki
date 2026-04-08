@@ -103,18 +103,18 @@ ArtskartCore - Databasen. SQL-database. Starte som open Source, ble betalinsløn
 *   4700 Dataset A Under Collections kommer datasett for eksempel fugler, planter osv. fra Artsobservasjoner. Private prosjekt. Navneforvikling med GBID datasett.
 *   BasisOfRecord M /A - Oppslagstabeller. Logging av rare ting som dukker opp. Kan for eksempel .legge til flere verdier som skal tolkes stasjonær eller næringssøkende.
 
-## Database
+### Database
 
 *   Initialicie -førstegang lager tomme tabeller i Cache og Index
 *   Migrate - ved databaseendringer
 *   Updata - nattlig vedlikehold. Areas, Taxons osv.
 
-## Harvest
+### Harvest
 
 *   Normal INCREMENTIELL. kjører kun på endringer
 *   Reproscess FULL
 
-## Import
+### Import
 
 *   Normal INCR
 *   reprocess Ser på alle poster, men er optimalisert
@@ -158,7 +158,7 @@ sequenceDiagram
 Mer tekst
 
 
-### Taksonomivedlikehold
+## Taksonomivedlikehold
 
 Konsollapplikasjon og rammeverk som leser oppdatert taksonomi ut fra https://artsdatabanken.no/api/taxon og overfører til databasen ArtskartCore, som er kjernen for informasjon i Artskart. Tilsvarende konsollapplikasjon vedlikeholder Artsobservasjoner 2.
 
@@ -171,7 +171,7 @@ Denne bygges, og konfigureres og deployes inn i en drop-katalog på Azure VM. De
 
 http://artskart.artsdatabanken.no - Automatisk videresende til app/eventuelt overordnet info side, litt for å unngå arv av config til underliggende applikasjoner
 
-#### Kjøre solution lokalt
+### Kjøre solution lokalt
 
 Trenger sql server, og ravendb 3.5 lokalt som basis.
 
@@ -226,7 +226,8 @@ https://github.com/Azure/azure-signalr/issues/1503#issue-1071040076
 
 Trolig ikke lengre et problem når man er over på .net core
 
-### Artskart.import - SwissKnife (in VS solution explorer: right-click Properties -> Debug )
+### Artskart.import
+SwissKnife (in VS solution explorer: right-click Properties -> Debug )
 
 ```
 Artskart.Import.exe {param} [{modifier}] [{Ids}]
@@ -278,56 +279,6 @@ Underliggende applikasjoner
 
 /Admin - Administrative side/log
 ```
-
-
-
-
-Annen dokumentasjon
--------------------
-
-[Konfigurering](CONFIGURATION)
-
-[Endringslogg](CONFIGURATION)
-
-### fiks problemer
-
-#### fiks dobbeltrader pr node
-Trolig opstått fordi flere importjobber har gått på samme tidspunkt.
-Ikke mye å gjøre enn og slette å importere på nytt:
-```SQL
--- Index
- Delete top(1000000) FROM [dbo].[MediaFile] where Observation_Id is null
- --repeter , det varca 5 500 000 av disse
-
-delete from LocationAreas where LocationId in (select l.Id from [dbo].[Location] l where not exists (select id from Observation o where o.LocationId = l.Id))
-delete FROM [dbo].[Location] where not exists (select id from Observation o where o.LocationId = [Location].Id)
-
-declare @node int = 40
-/****** Script for SelectTopNRows command from SSMS  ******/
-drop table temp_delete
-drop table temp_delete2
-SELECT [ProxyId], count(*) as antall into temp_delete
-      
-  FROM [dbo].[Observation] where NodeId = @node
-  group by ProxyId
-  having count(*) > 1
-
-select o.Id into temp_delete2 from Observation o where o.ProxyId in (select ProxyId from temp_delete) and o.NodeId = @node
-
-delete from ObservationDetails where Id in (select Id from temp_delete2)
-delete from ObservationBehaviors where ObservationId in (select Id from temp_delete2)
-delete from ObservationTags where ObservationId in (select Id from temp_delete2)
-delete from ObservationTaxons where ObservationId in (select Id from temp_delete2)
-delete from MediaFile where Observation_Id in (select Id from temp_delete2)
-delete from ObservationLink where ObservationId in (select Id from temp_delete2)
-delete from Observation where Id in (select Id from temp_delete2)
-
-drop table temp_delete
-drop table temp_delete2
-
-```
-
-#### First build fails: try installing SlowCheetah as an extension, not a nuget package. Then close and restart VS
 
 
 Portal
@@ -407,13 +358,25 @@ Enkeltoppslag er en svært viktig funskjon for Artskart. Her vil vi vise alle eg
 
 ### Statistikk
 
-Enkle statistikker som følger en til enhver tid søk/filtrering. Her bør vi videreføre noen av  oppslagene, men vi bør se på en større løsningen sammen med Artsobservasjoner med en rapportgenerator.
+Enkle statistikker som følger en til enhver tid søk/filtrering. Her bør vi videreføre noen av oppslagene, men vi bør se på en større løsningen sammen med Artsobservasjoner med en rapportgenerator.
 
 ### Annotering
 
+Annotering som konsept er fortsatt under utvikling og har flere utfordringer. Behovet er tilstedet fordi mengden data er enorm og selv om andelen feil er noenlunde stabil blir det etter hvert en utfording, med data som ikke holder mål. For rødlistearbeid er det en utfording med feilregistreringer som for eksempel ligger langt utenfor naturlig utbredelse. Dette vil gi feil utbredelseskart når de er automatisert. I forvaltningssammenheng vil en slik feilregistrering lettere kunne håndteres, men det fremstår som støy og det minsker også forvaltningens mulighet til å bruke datasettet i datamodeller. Men for forvaltningen kan en registering som kun er stedfestet til en kommune skape støy i en konkret arealsak og vi kan få fisk som er registrert på land og motsatt. Så dette er en utfording for verdikjeden.
+
+Vi har tatt på oss et redaktøransvar for å håndtere disse annoteringen, men det er dataeierene som må ha siste ordet på hvilke data som er rett eller ikke. I mange av tilfellene er det ikke uenighet med dataeier, men et ønske om å bidra mer presis informasjon. Lokalkunnskap, kjennskap til stedsnavn og andre lokale forhold kan være til godhjelp for å å flyttet en registrering fra "senter punkt kommune" til der den mest sannsylig ble funnet. Eller man ønsker å gi tilbakemeling på citizen science data for å de som har registert skal lære noe og bli bedre og samtidig "validere" funnet. Gjør oppmerksom på at Artsobservasjoner har sitt eget opplegg for tilbakemeldinger, men flere melder dette direkte til Artskart og vi har pr i dag ingen automatikk at medlingen går til rett løsningen.
+
+Vi har også en utfordring med å melde tilbake hvilke annoteringer som er gjort tilbake til dataeier, og følger spent med på det som skjer i GBIF-samarbeidet. 
+
+Her kommer det litt mer tekst om hvordan annotering håndteres i dag.
+
 ### Bakgrunnskart
 
+Bakkgrunnskartene er de som finnes hos Kartverket. I dag topografiskdata for Norge, Svalbard og Jan Mayen i farge og svart/hvitt, men også flyfoto fra Norge i bilder. Her er det ønskelig å tilby hele pakken til kartverket. Inkludert sjøkartverk. Som backup i bun ligger OpenStreetMap på alle visninger, så det ikke blir helt hvitt når man er utenfor dekningsområdet til tjenestene til Kartverket, eller at en tjeneste skulle feile.
+
 ### Tegneverktøy
+
+Teg
 
 ### Andre kartlag
 
@@ -422,11 +385,26 @@ Enkle statistikker som følger en til enhver tid søk/filtrering. Her bør vi vi
 Adminpanel
 ----------
 
+Oppsett av dagens Artskart2 adminpanel, som ligger åpent uten for alle, men ikke alle faner er tilgjengelig for publikum og selvsagt ikke mulighet fot å redigere. Men for en leverandør av data er det mulig å se hvordan deres data er tatt inn i Artkart og få utvidet feilmelding.
+
 ### Oppstartsvindu
+![Oppstartsvindu](image-6.png)
 
 ### Status
+![Statusfanen](image-7.png)
+
+Her er det mulig å velge "Se" for å få sett akkruat dette datasettet i Artskart. Går man til "Velg" får man opp en oppsummering av statusen for akkurat den noden.
+
+Antall poster er inndelt i poster som er importert, poster som er lastet ned og antallet poster som finnes i orginalkilden ![Antallet poster](image-8.png)
 
 ### Datanodes
+![Datanodesfanen](image-9.png)
+
+Her kan man velge å se aktive eller slette datanoder. Man kan gå inn å redigere på en enkelt node, eller man kan høste og importere datasettet manuelt, eller kjøre en reprosess på import, eller kjøre full import (inkl. bilder til thumbnails osv.)
+![Enkelt node](image-10.png)
+![Redigering av enkeltnode](image-11.png)
+Man kan også registrere nye noder, men også se om det er kommet nye datasett på noen utvalgte IPTer. Man kan også reprosessere enkelt poster i datasettet.
+![Verktøy i datanodefanen](image-12.png)
 
 ### Institutions
 
