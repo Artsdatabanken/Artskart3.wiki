@@ -1,4 +1,4 @@
-# Tanker rundt tegneregler og presentasjon av funn i kartet
+
 
 Vi er i gang med å vise ting i kartet, dette er en epic for å belyse noen av utfordringene.
 
