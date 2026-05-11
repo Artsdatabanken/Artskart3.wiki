@@ -402,8 +402,11 @@ Antall poster er inndelt i poster som er importert, poster som er lastet ned og 
 
 Her kan man velge å se aktive eller slette datanoder. Man kan gå inn å redigere på en enkelt node, eller man kan høste og importere datasettet manuelt, eller kjøre en reprosess på import, eller kjøre full import (inkl. bilder til thumbnails osv.)
 ![Enkelt node](image-10.png)
+
 ![Redigering av enkeltnode](image-11.png)
+
 Man kan også registrere nye noder, men også se om det er kommet nye datasett på noen utvalgte IPTer. Man kan også reprosessere enkelt poster i datasettet.
+
 ![Verktøy i datanodefanen](image-12.png)
 
 ### Institutions
