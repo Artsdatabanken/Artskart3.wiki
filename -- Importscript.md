@@ -3,4 +3,53 @@
 
 - Taxonsjekk, dette er den viktigste sjekken. Vi er rimelig enig i verden om hvordan vi skriver de vitenskaplige navnene og har med når og av hvem som bestemte arten.
     - alle to lowercase
-    - 
+    - ligger "author" i samme kolonne som taxonname?
+    - ligger author i egen kolonne
+    - div spesialtegnsjekk
+    - så til slutt for vi treff i Nortaxa
+
+- Hente ut Taxonid fra Nortaxa
+    - gir norsk navn
+    - samisk navn
+    . nynorsknavn
+    - ev. synonymer
+
+- Har objektet geometri
+    - hvilket format
+    - hvilke projeksjon
+    - er det oppgitt presijon og hvilket format
+
+- Objektet mangler geometri
+    - Kjenner vi igjen verdien i "kommune"
+    - Kjenner vi igjen verdien i "fylke"
+    - masse fiks på gamle og nye fylker og kommuner
+    - Ampersand og andre skilletegn
+    - om mulig sette til centroid for kjent objekt, presisjon kan baseres på hvilke polygon man ender opp med å bruke. 
+
+- Er objektet innefor området til Artskart?
+    - Hvis ikke skal de avslås
+    - Hvis de er innafor, mangler de kommune og fylke og kan det legges til?
+
+- Hente rødlistekategori vi taxonid
+    - Husk kan være forskjellig kategori på samme art Norge vs Svalbard
+
+- Hente fremmedartrisikokategori vi taxonid
+    - Husk kan være forsjellig kategori på samme art Norge vs Svalbard
+
+- Krympe Basis of records, i dag til 11 kategorier
+    - Her henter vi alternativer fra RavenDb
+
+- Krympe Behavior
+    - Her henter vi alternativer fra RavenDb
+
+- Sjekke om funnet skal tagges som sensitivt
+    - Art og funskjon (behavior)
+    - Finne rett 4x4, 8x8 eller 16x16 maskeringsrute
+    - Ta bort lokalitetsnavn
+    - justere på dato
+    - ..
+
+- Det gjøres helt sikkert en duplikatsjekk på primærnøkkelen en eller annen plass
+
+
+I tillegg til å samle dataene er det her vi tilførrer mye verdi inn i datasettet, så dette er sentralt i verdikjeden til Artskart. Jeg nevner noen punkter nedenfor
