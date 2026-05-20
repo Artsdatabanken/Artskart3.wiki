@@ -1,6 +1,6 @@
--- Importscript (Kjøre i dag enten som batchfil på server eller manuelt i Hangfire)
+-- Importscript (Kjører i dag enten som batchfil på server eller manuelt i Hangfire)
 
-Dette er forhåpentlig en start dokumentasjon på hva vi faktisk gjør med dataene i Artskart, før vi gjør de tilgjengelig.
+Dette er forhåpentlig en start på dokumentasjon på hva vi faktisk gjør med dataene i Artskart, før vi gjør de tilgjengelig i portalen. Lista nedenfor er det jeg har fått med seg så langt, men dagens script er den virkelige fasiten.
 
 
 - Taxonsjekk, dette er den viktigste sjekken. Vi er rimelig enig i verden om hvordan vi skriver de vitenskaplige navnene og har med når og av hvem som bestemte arten.
@@ -8,9 +8,11 @@ Dette er forhåpentlig en start dokumentasjon på hva vi faktisk gjør med datae
     - ligger "author" i samme kolonne som taxonname?
     - ligger author i egen kolonne
     - div spesialtegnsjekk
-    - så til slutt for vi treff i Nortaxa
+    - så til slutt for vi treff i Nortaxa på art, author, slekt, familie?
 
 - Hente ut Taxonid fra Nortaxa
+    - skriver vitenskaplig navn korrekt (Italic og uppercase start på slekstnavn)
+    - skreiver author korrekt
     - gir norsk navn
     - samisk navn
     . nynorsknavn
@@ -53,6 +55,8 @@ Dette er forhåpentlig en start dokumentasjon på hva vi faktisk gjør med datae
 
 - Det gjøres helt sikkert en duplikatsjekk på primærnøkkelen en eller annen plass
 
+- Sjekke med lsite om det er satt noen krav mauelt, feks. utelukke enkelte registreringer
+
 
 I tillegg til å samle dataene er det her vi tilførrer mye verdi inn i datasettet, så dette er sentralt i verdikjeden til Artskart. Jeg nevner noen punkter nedenfor
 
@@ -62,3 +66,5 @@ I tillegg til å samle dataene er det her vi tilførrer mye verdi inn i datasett
 
 - Legge til hva som er landlevende arter, ferskvannsarter, marine arter, ev arter som bruker flere økosystem.
     - Sjekke om de med høy presisjon virkelig ligger i rett økosystem
+
+- Litt suikker på hvordan annotering håndteres i dag, men det bør sjekkes mot annotering ved import til index også, ikke bare i "frontend"
