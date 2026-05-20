@@ -1,4 +1,4 @@
--- Importscript (Kjører i dag enten som batchfil på server eller manuelt i Hangfire)
+-- Importscript (Kjører i dag enten som batchfil på server eller manuelt i Hangfire) Dette er scriptet som får cachedata inn i indexdatabasen om de validerer og vi greier å få de inn i "malen".
 
 Dette er forhåpentlig en start på dokumentasjon på hva vi faktisk gjør med dataene i Artskart, før vi gjør de tilgjengelig i portalen. Lista nedenfor er det jeg har fått med seg så langt, men dagens script er den virkelige fasiten.
 
