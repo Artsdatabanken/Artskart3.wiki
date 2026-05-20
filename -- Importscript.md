@@ -1,4 +1,6 @@
--- Importscript
+-- Importscript (Kjøre i dag enten som batchfil på server eller manuelt i Hangfire)
+
+Dette er forhåpentlig en start dokumentasjon på hva vi faktisk gjør med dataene i Artskart, før vi gjør de tilgjengelig.
 
 
 - Taxonsjekk, dette er den viktigste sjekken. Vi er rimelig enig i verden om hvordan vi skriver de vitenskaplige navnene og har med når og av hvem som bestemte arten.
@@ -53,3 +55,10 @@
 
 
 I tillegg til å samle dataene er det her vi tilførrer mye verdi inn i datasettet, så dette er sentralt i verdikjeden til Artskart. Jeg nevner noen punkter nedenfor
+
+- Ved å bruke datasett UUID, hente DOI for datasettet via GBIF API
+
+- For fremmedartskategori, sjekke for regionale forskjeller i risikovurdering
+
+- Legge til hva som er landlevende arter, ferskvannsarter, marine arter, ev arter som bruker flere økosystem.
+    - Sjekke om de med høy presisjon virkelig ligger i rett økosystem
